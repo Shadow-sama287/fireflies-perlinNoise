@@ -41,17 +41,29 @@ class Circle {
         this.radius = radius;
         this.color = color;
         this.offset = offset;
+        this.alpha = Math.random() * 0.5 + 0.4;
+        this.alphaDelta = (Math.random() * 0.02 + 0.01) * (Math.random() < 0.5 ? 1 : -1);
 
         this.draw = () => {
+            c.save();
+            c.globalAlpha = this.alpha;
             c.beginPath();
             c.arc(this.x, this.y, this.radius, 0, Math.PI * 2, false);
             c.fillStyle = this.color;
             c.fill();
             c.closePath();
+            c.restore();
         }
 
         this.update = () => {
-            // this.y += 
+            this.alpha += this.alphaDelta;
+            if (this.alpha >= 1) {
+                this.alpha = 1;
+                this.alphaDelta *= -1;
+            } else if (this.alpha <= 0.2) {
+                this.alpha = 0.2;
+                this.alphaDelta *= -1;
+            }
 
             this.draw();
         }
@@ -62,15 +74,17 @@ let circles;
 function init() {
     circles = [];
 
-    for (let i = 0; i < 100; i++) {
-        circles.push(new Circle(canvas.width / 2, canvas.height / 2, 5, `hsl(${Math.random() * 60 + 180}, 100%, 50%)`, i * 0.01));
+    for (let i = 0; i < 500; i++) {
+        const hue = Math.random() * 15 + 53;
+        const color = `hsl(${hue}, 100%, 65%)`;
+        circles.push(new Circle(canvas.width / 2, canvas.height / 2, 3 + Math.random() * 3, color, i));
     }
 }
 
 let time = 0;
 function animate() {
     requestAnimationFrame(animate);
-    c.fillStyle = 'rgba(255,255,255,0.3)'
+    c.fillStyle = 'rgba(0,0,62,0.8)'
     if (params.isErasable) {
         c.fillRect(0, 0, canvas.width, canvas.height);
     }
