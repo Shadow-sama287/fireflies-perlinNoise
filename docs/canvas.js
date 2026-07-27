@@ -1,5 +1,5 @@
-import { noise } from '../node_modules/@chriscourses/perlin-noise/index.js'
-import { Pane } from '../node_modules/tweakpane/dist/tweakpane.js';
+// import { noise } from '../node_modules/@chriscourses/perlin-noise/index.js'
+// import { Pane } from '../node_modules/tweakpane/dist/tweakpane.js';
 // import { randomIntFromRange, randomColor, distance } from './utils/utils.js';
 // import { color3 } from './utils/colorArrays.js';
 
